@@ -185,6 +185,7 @@ models:
     use_vllm: true
     trade_offs: Greedy decoding. The model only reports what it sees in the window, so a fault that leaves no trace in metrics, logs or spans is invisible to it.
   compressor_grpo:
+    enabled: false
     type: compressor
     method_kind: grpo
     init_from: compressor_sft
@@ -232,11 +233,11 @@ models:
     - fault_acc
     study_sources:
     - compressor_sft
-    - compressor_grpo
     max_iter: 300
     lr: 0.05
     max_leaf_nodes: 31
   verifier:
+    enabled: false
     type: verifier
     repo: ClaimVerifier_DeBERTa_v3_large
     base: microsoft/deberta-v3-large
@@ -284,14 +285,14 @@ proof:
       source: bench
       key: recall10_trained
   latex: |
-    \item \href{https://github.com/amareshhebbar/FaultLine}{\textbf{FaultLine}} $\cdot$ \href{https://huggingface.co/datasets/AmareshHebbar/FaultLine_Bench}{Bench} $\cdot$ \href{{proof}}{Proof} \textit{(ML Lead)}: Root cause AI for microservices that names the failing service correctly in {top1}\% of {top1_n} held out incidents ({top3}\% in top 3)[[ with {uncited} uncited claims]]; fine tuned and published 5 models on HuggingFace[[, including a Qwen3 4B compressor that shrinks telemetry windows by {compress}\%]][[; the fine tuned embedder lifts Recall@10 from {recall_base}\% to {recall}\% over bge large]].
+    \item \href{https://github.com/amareshhebbar/FaultLine}{\textbf{FaultLine}} $\cdot$ \href{https://huggingface.co/datasets/AmareshHebbar/FaultLine_Bench}{Bench} $\cdot$ \href{{proof}}{Proof} \textit{(ML Lead)}: Root cause AI for microservices that names the failing service correctly in {top1}\% of {top1_n} held out incidents ({top3}\% in top 3)[[ with {uncited} uncited claims]]; fine tuned and published 4 models on HuggingFace[[, including a Qwen3 4B compressor that shrinks telemetry windows by {compress}\%]][[; the fine tuned embedder lifts Recall@10 from {recall_base}\% to {recall}\% over bge large]].
 
 bench:
   version: v1.0
   size: 500
   reuse: true
   max_end_to_end_drop: 0.05
-  compressor: [compressor_grpo, compressor_sft]
+  compressor: [compressor_sft]
   resume:
     github: https://github.com/amareshhebbar/FaultLine
     compressor_label: Qwen3 4B
