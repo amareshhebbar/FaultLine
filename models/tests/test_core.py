@@ -165,7 +165,8 @@ def test_steps_and_only_models(cfg, monkeypatch):
 
     steps = step_list(cfg)
     assert steps[0] == "check" and steps[-1] == "report"
-    assert steps.index("compressor_sft:publish") < steps.index("compressor_grpo:train")
+    assert "compressor_sft:train" in steps and "embedder:train" in steps
+    assert not any(s.startswith(("compressor_grpo:", "verifier:")) for s in steps)
     monkeypatch.setenv("ONLY_MODELS", "classifier")
     assert [s for s in step_list(cfg) if ":" in s and not s.startswith(("data", "bench"))] == [f"classifier:{x}" for x in ("baseline", "train", "push", "verify", "eval", "publish")]
     monkeypatch.setenv("ONLY_MODELS", "nope")

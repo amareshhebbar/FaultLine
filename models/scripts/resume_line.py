@@ -73,7 +73,7 @@ def main():
     coll = f"{hf}/collections/{cfg['hub']['namespace']}"
     line = (
         f"\\item \\href{{https://github.com/amareshhebbar/FaultLine}}{{\\textbf{{FaultLine}}}} $\\cdot$ {link(coll, 'Models')} $\\cdot$ {link(page, 'Evals')} \\textit{{(I own the models)}}: "
-        f"Root cause AI for microservices that {root}; fine tuned 5 models, including {comp_txt} and {emb_txt}."
+        f"Root cause AI for microservices that {root}; fine tuned 4 models, including {comp_txt} and {emb_txt}."
     )
     print(line)
     if missing:

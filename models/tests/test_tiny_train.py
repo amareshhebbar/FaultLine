@@ -156,7 +156,7 @@ def test_bench_freeze_run_publish_with_fake_hub(tiny, monkeypatch):
     monkeypatch.setattr(bench, "_tag_exists", lambda cfg, tag: False)
     from flm.common import results_path, write_json
 
-    write_json(results_path(tiny, "compressor_grpo", "train"), {"local": str(wpath(tiny, "models", "compressor_grpo", "config.json").parent)})
+    write_json(results_path(tiny, "compressor_sft", "train"), {"local": str(wpath(tiny, "models", "compressor_sft", "config.json").parent)})
     tiny["bench"]["size"] = 30
     bench.step_freeze(tiny)
     pub = wpath(tiny, "bench_public", "x").parent
