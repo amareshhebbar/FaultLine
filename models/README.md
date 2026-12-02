@@ -1,6 +1,6 @@
 # FaultLine Models
 
-This folder is Amaresh's part of FaultLine: the data and the five trained models.
+This folder is Amaresh's part of FaultLine: the data and the four trained models.
 It lives inside the FaultLine repo but runs on its own. It has its own setup, configs, tests and runner.
 
 Ashutosh's AI framework uses these models through one API. He does not need to read anything here except `API.md` and `INCIDENT_SCHEMA.md`.
@@ -12,11 +12,11 @@ Ashutosh's AI framework uses these models through one API. He does not need to r
 | embedder | finds the right runbook, past incident or code chunk for an incident | `BAAI/bge-base-en-v1.5` | nDCG@10 |
 | reranker | puts the best found chunks on top | `BAAI/bge-reranker-base` | nDCG@10 |
 | compressor_sft | turns a huge telemetry window into short JSON signals | `Qwen/Qwen3-1.7B` | signal F1 |
-| compressor_grpo | the SFT compressor trained more with a reward we can check | compressor_sft | signal F1 |
 | classifier | ranks services and guesses the fault kind in milliseconds | rule baseline | top 1 |
-| verifier | checks if a report sentence is backed by its cited evidence | rule baseline | accuracy |
 
 Every model is compared with its base on the same items. Every number comes from a results file.
+
+`compressor_grpo` and `verifier` are still in the code and the configs with `enabled: false`. The rule verifier still runs in the bench. To bring one back, delete its `enabled: false` line.
 
 ## Layout
 
@@ -99,11 +99,20 @@ PYBIN=.venv/bin/python bash scripts/precheck.sh
 
 The slow tests build tiny random models on your CPU and run every training path once: embedder, reranker, verifier, SFT, GRPO, and the full model step chain with a fake hub.
 
+## Dry run on Colab (free)
+
+1. In Colab, add two secrets (key icon on the left): `HF_TOKEN` with write access, and `GH_TOKEN` only if the repo is private. Turn on notebook access for both.
+2. Runtime, change runtime type, T4 GPU.
+3. Open `scripts/colab_dry.ipynb` in Colab, or paste `scripts/colab_dry.py` into one cell, and run it.
+4. It ends with `DRY OK` or `DRY FAILED at <step>`. Run the cell again to resume from the failed step.
+
+The dry config runs in fp32 on a T4, uses tiny models, `DRY_` repo names and loose gates. It only proves every step works. The real numbers come from the pod.
+
 ## On the pod
 
 1. Pick an Ada or Ampere GPU (L40S is fine) with a CUDA 13 driver. CUDA 13 needs driver 580 or newer, and the pinned torch is built for it. If your template has an older driver, run setup with `TORCH_INDEX=https://download.pytorch.org/whl/cu128 INSTALL_VLLM=0` and set `use_vllm: false`.
-2. Open Jupyter, paste `scripts/start_cell.py` into one cell, put fresh tokens in it, set `MODE = "dry"`, run it.
-3. When the dry run ends with `PROOF OK`, check the dry eval page, then run again with `MODE = "small"`.
+2. Run the Colab dry run first. When it ends with `DRY OK`, open Jupyter on the pod, paste `scripts/start_cell.py` into one cell, put fresh tokens in it, keep `MODE = "small"`, run it.
+3. `BRANCH` in the cell is `main`. Change it if you push somewhere else.
 4. Watch `summary.txt` on your phone at `AmareshHebbar/FaultLine_Proof`.
 5. The pod terminates itself only after the last upload.
 
@@ -115,7 +124,7 @@ export FLM_CONFIG=configs/config.yaml FLM_WORK=/workspace/faultline_models_small
 .venv/bin/python run.py status
 .venv/bin/python run.py reset compressor_sft:verify
 .venv/bin/python run.py reset "embedder:*"
-ONLY_MODELS=classifier,verifier .venv/bin/python run.py pipeline
+ONLY_MODELS=embedder,reranker .venv/bin/python run.py pipeline
 bash scripts/stop.sh
 bash scripts/health.sh
 ```

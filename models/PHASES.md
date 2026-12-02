@@ -13,14 +13,14 @@ Code is ready. Run `ONLY_MODELS=embedder,reranker` first. They are the cheapest,
 Done when: both pass verify and beat or match their base on test.
 
 #### Phase 3: Signal compressor
-Code is ready. SFT first, then GRPO from the SFT model.
+Code is ready. SFT only in this release. GRPO is in the code with `enabled: false`.
 Done when: signal F1 is up against the base, JSON is valid, token ratio is low, and downstream top 1 does not drop.
 
 #### Phase 4: Root cause classifier
 Code is ready. It also runs the study: rule versus classifier, on reference signals and on compressor signals.
 Done when: top 1 beats the rule baseline on test and on the held out app.
 
-#### Phase 5: Verifier model
+#### Phase 5: Verifier model (off in this release, the rule checker is used)
 Code is ready. Trained on true claims and six kinds of broken ones.
 Done when: catch rate beats the rule checker on wrong direction and unsupported cause, with a low false reject rate.
 
