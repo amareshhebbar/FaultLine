@@ -2,7 +2,7 @@
 
 #### The target line
 
-Root cause AI for microservices that names the failing service correctly in X% of 500 injected incidents (Y% in top 3) with 0 uncited claims; fine tuned and published 5 models on HuggingFace, including a Qwen3 1.7B compressor that shrinks telemetry windows by Z% and an embedder that lifts Recall@10 by W% over bge base.
+Root cause AI for microservices that names the failing service correctly in X% of 500 injected incidents (Y% in top 3) with 0 uncited claims; fine tuned and published 4 models on HuggingFace, including a Qwen3 1.7B compressor that shrinks telemetry windows by Z% and an embedder that lifts Recall@10 by W% over bge base.
 
 #### Where each number comes from
 
@@ -11,7 +11,7 @@ Root cause AI for microservices that names the failing service correctly in X% o
 | top1 | X | classifier on the `test_faultline` split | `eval/classifier_full.json` | `PROOF.md#top1` |
 | top3 | Y | same | same | `PROOF.md#top3` |
 | uncited | 0 | Ashutosh's agent eval with the verifier on | `report/agent_eval.json` | `PROOF.md#uncited` |
-| compress | Z | compressor_grpo, 1 minus token ratio | `eval/compressor_grpo_full.json` | `PROOF.md#compress` |
+| compress | Z | compressor_sft, 1 minus token ratio | `eval/compressor_sft_full.json` | `PROOF.md#compress` |
 | recall | W | embedder against bge base, Recall@10 | `eval/embedder_full.json` and `eval/embedder_base_full.json` | `PROOF.md#recall` |
 
 Until the 500 real incidents exist, top1, top3, compress and recall come from the `test` split (simulator plus RCAEval). The proof page always says which split each number used.

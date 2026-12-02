@@ -12,10 +12,10 @@ os.environ["HF_HUB_DISABLE_XET"] = "1"
 os.environ["AUTO_TERMINATE"] = "1"
 os.environ["UPLOAD_LOGS"] = "1"
 os.environ["CLEAN_WORK"] = "1"
-MODE = "dry"
+MODE = "small"
 ONLY_MODELS = ""
 REPO = "https://github.com/amareshhebbar/FaultLine"
-BRANCH = "embedding-integrate"
+BRANCH = "main"
 
 CONFIGS = {"dry": "configs/config_dry.yaml", "small": "configs/config.yaml", "big": "configs/config_big_budget.yaml"}
 BASE = "/workspace"
