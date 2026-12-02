@@ -64,8 +64,9 @@ def run(cfg):
     problems = []
     v = sys.version_info
     log("python", f"{v.major}.{v.minor}.{v.micro}")
-    if (v.major, v.minor) != tuple(c.get("python", [3, 11])):
-        problems.append(f"python {v.major}.{v.minor}, expected {c.get('python', [3, 11])}")
+    want = c.get("python", [3, 11])
+    if want and (v.major, v.minor) != tuple(want):
+        problems.append(f"python {v.major}.{v.minor}, expected {want}")
     if cfg["hub"]["prefix"].startswith("DRY_") != _is_dry_config(cfg):
         problems.append("dry config must use a DRY_ prefix and real configs must not")
     import torch
@@ -77,8 +78,8 @@ def run(cfg):
     if c.get("require_gpu", True):
         if not g:
             problems.append("no CUDA GPU")
-        elif g["major"] < 8:
-            problems.append(f"GPU capability {g['capability']} is below 8.0, bf16 will not work")
+        elif float(g["capability"]) < float(c.get("min_capability", 8.0)):
+            problems.append(f"GPU capability {g['capability']} is below {c.get('min_capability', 8.0)}")
         apps = _sh("nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader")
         if apps and "No devices" not in apps and any(ch.isdigit() for ch in apps):
             problems.append(f"GPU is not empty: {apps}")
